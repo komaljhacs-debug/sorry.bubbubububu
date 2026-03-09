@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Sorry Bubuu ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:25px;
+width:480px;
+box-shadow:0 25px 60px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.page{display:none}
+.active{display:block}
+
+.photos{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:10px;
+}
+
+.photos img{
+width:110px;
+height:110px;
+object-fit:cover;
+border-radius:12px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.no{
+background:#444;
+position:absolute;
+}
+
+.biglove{
+font-size:60px;
+color:#ff2e63;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+
+<div id="p1" class="page active">
+
+<h2>Bubuu ❤️</h2>
+
+<div class="photos">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+<button onclick="next(2)">Open</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="p2" class="page">
+
+<h1>I'm Really Sorry 💔</h1>
+
+<p>I never wanted to hurt you Bubuu.</p>
+
+<button onclick="next(3)">Continue</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="p3" class="page">
+
+<h1>Please Forgive Me 🥺</h1>
+
+<h3>Bubuu ❤️ Payal</h3>
+
+<button onclick="next(4)">Forgive Me</button>
+
+<button class="no" id="noBtn">Still Angry 😡</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="p4" class="page">
+
+<h1>🎁 I Have a Surprise</h1>
+
+<button onclick="next(5)">Open Surprise</button>
+
+</div>
+
+<!-- PAGE 5 PARAGRAPH -->
+
+<div id="p5" class="page">
+
+<h2>💌 For You</h2>
+
+<p style="font-size:14px">
+
+Hii babyy i love u so so much more than i can explain in words.u are really special to me and u mean alot in my life .I never want to lose u and what we have . No matter what happens ,i will always stand by u and will never leave u .I know sometimes i make mistake aachaa theek haii not sometimes everytimee but my love for u is always real and true . I am really sorry for my mistakes i know i hurted u . please forgive me. i always try not to do silly mistakes and be better for u but i am very careless very clumsy thoda thoda ho hi jaataa haii haar baar . i care about u alot i loveeeeeee alot .u are my cuteeeeee little princess. u know u are so charming so pretty that everytime i see u i can't help but smile because u alwaysssssss looks so cuteeeeee .sometimes i just look at u and think about how lucky i am to have someone as handsome and amazing as u in my life .u don't have any idea how much i adore u. ❤️ now stop laughing at me and thinking that kaisi si haii ye 🥹 i loveeeeeeeeeeeee uuuuuuuuuu so muchhhhhh.byeeeee byeeee sweetheart.
+
+</p>
+
+<button onclick="showLove()">Done Reading</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div id="p6" class="page">
+
+<h1 class="biglove">I LOVE YOU BUBUUUU ❤️</h1>
+
+</div>
+
+</div>
+
+<script>
+
+function next(n){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("p"+n).classList.add("active")
+
+if(n>=5){
+document.getElementById("music").play()
+}
+
+}
+
+function showLove(){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("p6").classList.add("active")
+
+for(let i=0;i<300;i++){
+
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+h.style.left=Math.random()*100+"vw"
+h.style.animationDuration=(3+Math.random()*3)+"s"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+
+}
+
+}
+
+let no=document.getElementById("noBtn")
+
+no.addEventListener("mouseover",function(){
+
+let x=Math.random()*window.innerWidth
+let y=Math.random()*window.innerHeight
+
+no.style.left=x+"px"
+no.style.top=y+"px"
+
+})
+
+function heart(){
+
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+
+}
+
+setInterval(heart,500)
+
+</script>
+
+</body>
+</html>
